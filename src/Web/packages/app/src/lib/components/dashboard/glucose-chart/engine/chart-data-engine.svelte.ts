@@ -704,7 +704,15 @@ export function createChartDataEngine(
     const events = systemEvents.filter((event) => {
       const eventTime = event.time.getTime();
       return eventTime >= rangeStart && eventTime <= rangeEnd;
-    });
+    }).map(event => ({
+      ...event,
+      time: event.time,
+      id: event.id,
+      eventType: event.eventType,
+      color: event.color,
+      metadata: event.metadata,
+      description: event.description
+    }));
 
     return {
       pumpMode,

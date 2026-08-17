@@ -22,6 +22,8 @@
         {yPos}
         eventType={event.eventType}
         color={event.color}
+        {metadata}
+        {description}
       />
     {/each}
   </ChartClipPath>
